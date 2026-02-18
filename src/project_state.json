@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Build \"Toolvo\" as a world-class IC-powered ecommerce web app with a Motoko backend, including a CMS/admin portal at /admin for product + inventory management, media uploads, and runtime global theme/site settings that immediately affect the live site.",
+  "architectural_notes": [
+    "Use Internet Computer architecture: Motoko canisters for product/catalog + CMS/admin operations; frontend consumes canister APIs.",
+    "Admin auth is separate password-based login (non-Internet Identity).",
+    "Theme/site settings should be applied globally at runtime (e.g., via dynamic theme system such as CSS variables).",
+    "Product media must support both uploaded assets and URL-referenced assets.",
+    "Admin passwords must be stored securely using the strongest available hashing method with a system-generated random salt (not plaintext).",
+    "Add an admin CMS flow to change/reset the admin password by verifying the old password before setting a new one."
+  ],
+  "known_issues": [
+    "Previous automated build attempt failed with: \"The AI couldn't implement your request. Please simplify or rephrase your prompt.\" User requested to retry the build.",
+    "Build attempt for secure admin password + CMS password reset failed with: \"Sorry, our AI couldn't implement that. Try making your request simpler or more specific.\""
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-add-password-based-admin-authentication-not-internet-identity-supporting-admin-login-logout-and-authenticated-session-token-handling-for-all-admin-cms-operations",
+      "title": "Add password-based admin authentication (not Internet Identity) supporting: admin login, logout, and authenticated session/token handling for all admin/CMS operations.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-admin-portal-accessible-at-route-admin-with-a-modern-cms-ui-to-manage-products-inventory-collections-categories-blog-posts-and-orders-include-dashboards-lists-with-search-filter-sort-and-create-edit-forms",
+      "title": "Build an admin portal accessible at route /admin with a modern CMS UI to manage: products, inventory, collections/categories, blog posts, and orders; include dashboards/lists with search/filter/sort and create/edit forms.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-product-management-end-to-end-create-update-delete-products-with-fields-sufficient-to-power-the-sitemap-product-pages-name-slug-description-price-availability-specs-features-category-collection-images-and-inventory-management-stock-quantity-in-stock-out-of-stock-behavior",
+      "title": "Implement product management end-to-end: create/update/delete products with fields sufficient to power the sitemap product pages (name, slug, description, price, availability, specs/features, category/collection, images), and inventory management (stock quantity, in-stock/out-of-stock behavior).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-support-product-media-in-the-cms-with-both-options-1-upload-an-image-file-stored-in-the-canister-and-2-provide-an-external-image-url-storefront-must-render-whichever-is-configured-for-each-image",
+      "title": "Support product media in the CMS with both options: (1) upload an image file stored in the canister, and (2) provide an external image URL; storefront must render whichever is configured for each image.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-functional-cart-and-checkout-flow-add-to-cart-from-product-cards-and-product-pages-cart-page-with-quantity-updates-removal-checkout-form-to-collect-customer-details-and-shipping-address-and-order-creation-in-the-backend-reduce-inventory-upon-successful-order-creation",
+      "title": "Implement a functional cart and checkout flow: add-to-cart from product cards and product pages, cart page with quantity updates/removal, checkout form to collect customer details and shipping address, and order creation in the backend; reduce inventory upon successful order creation.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-site-settings-cms-allow-admin-to-update-global-fonts-site-logo-and-site-colors-apply-these-settings-globally-at-runtime-across-the-entire-storefront-using-a-dynamic-theme-system-e-g-css-variables-and-font-loading",
+      "title": "Add site settings CMS: allow admin to update global fonts, site logo, and site colors; apply these settings globally at runtime across the entire storefront using a dynamic theme system (e.g., CSS variables and font loading).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-public-storefront-pages-per-the-provided-sitemap-home-about-collection-blogs-list-contact-checkout-privacy-policy-return-policy-terms-conditions-licensing-style-guide-and-category-pages-accessories-hand-tools-electrical-automotive-including-required-sections-on-each-page",
+      "title": "Create the public storefront pages per the provided sitemap: Home, About, Collection, Blogs (list), Contact, Checkout, Privacy Policy, Return Policy, Terms & Conditions, Licensing, Style Guide, and category pages (Accessories, Hand Tools, Electrical, Automotive), including required sections on each page.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-product-detail-routes-for-the-listed-products-hydraulic-toe-jack-slope-rotating-laser-electronic-heat-gun-upholstery-staple-remover-mini-hacksaw-master-heavy-combination-pliers-trim-router-stacked-6-way-screwdriver-hydraulic-busbar-bender-6-pack-sequential-charger-cordless-hammer-drill-loader-safety-helmet-roller-fork-wrench-long-nose-pliers-ear-clamp-plier-and-ensure-their-pages-render-from-canister-product-data-while-matching-the-section-structure-described-for-each",
+      "title": "Create product detail routes for the listed products (Hydraulic toe jack, Slope rotating laser, Electronic heat gun, Upholstery staple remover, Mini hacksaw master, Heavy combination pliers, Trim router stacked, 6 way screwdriver, Hydraulic busbar bender, 6 pack sequential charger, Cordless hammer drill, Loader safety helmet, Roller fork wrench, Long nose pliers, Ear clamp plier) and ensure their pages render from canister product data while matching the section structure described for each.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simple-blog-cms-admin-can-create-edit-publish-posts-title-slug-excerpt-body-cover-image-and-the-storefront-includes-the-blogs-page-filterable-list-plus-individual-blog-post-pages-including-the-provided-example-post",
+      "title": "Add a simple blog CMS: admin can create/edit/publish posts (title, slug, excerpt, body, cover image), and the storefront includes the Blogs page (filterable list) plus individual blog post pages (including the provided example post).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-webflow-framer-like-modern-ui-interactions-and-animations-across-the-site-using-a-framer-motion-style-approach-animated-hero-transitions-section-reveal-on-scroll-button-micro-interactions-and-smooth-page-transitions-where-appropriate",
+      "title": "Implement Webflow/Framer-like modern UI interactions and animations across the site using a Framer Motion-style approach: animated hero transitions, section reveal-on-scroll, button micro-interactions, and smooth page transitions where appropriate.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-establish-a-coherent-modern-visual-theme-for-toolvo-colors-typography-spacing-components-and-apply-it-consistently-across-storefront-and-admin-ui-do-not-use-a-blue-purple-dominant-palette",
+      "title": "Establish a coherent, modern visual theme for Toolvo (colors, typography, spacing, components) and apply it consistently across storefront and admin UI; do not use a blue/purple-dominant palette.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-upgrade-backend-admin-authentication-so-the-admin-login-flow-verifies-the-password-server-side-and-returns-an-opaque-session-token-not-the-password-that-is-required-for-all-admin-cms-operations-ensure-existing-admin-protected-methods-reject-requests-without-a-valid-session-token",
+      "title": "Add/upgrade backend admin authentication so the admin login flow verifies the password server-side and returns an opaque session token (not the password) that is required for all admin/CMS operations; ensure existing admin-protected methods reject requests without a valid session token.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-cms-password-reset-ui-that-allows-the-admin-to-change-the-admin-password-by-entering-the-current-old-password-and-a-new-password-the-backend-must-verify-the-old-password-before-accepting-the-change",
+      "title": "Add a CMS password reset UI that allows the admin to change the admin password by entering the current (old) password and a new password; the backend must verify the old password before accepting the change.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "IC-powered ecommerce app with Motoko backend storing product data in a canister, with functional cart and checkout",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "CMS/admin portal accessible at /admin to manage and update products",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Ecommerce product management including inventory management and product uploads/updates via CMS",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Admin authentication via separate password-based login (not Internet Identity)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Product media support: allow both direct image upload and image-by-URL option",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Site settings in CMS for global logo, fonts, and colors that apply at runtime via a dynamic theme system",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement a Motoko canister backend that persists ecommerce data in stable storage, including: products, collections/categories, inventory counts, cart state per user session/principal, orders, blog posts, site global settings, and admin auth credentials/session tokens.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Seed the canister with initial demo data matching the sitemap: products for each listed product page, at least one product per category page (Accessories, Hand Tools, Electrical, Automotive), sample testimonials/reviews, and baseline site settings so the site looks complete on first run.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Secure admin password storage (best available hashing with system-generated random salt) and allow admin to reset password from CMS by entering old password then new password",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "Implement secure admin password storage in the Motoko backend using the strongest available one-way password hashing option, with a system-generated random salt; do not store the admin password in plaintext anywhere (stable memory, logs, responses, or frontend storage).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Toolvo",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

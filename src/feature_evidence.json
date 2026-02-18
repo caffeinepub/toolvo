@@ -1,0 +1,51 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-upgrade-backend-admin-authentication-so-the-admin-login-flow-verifies-the-password-server-side-and-returns-an-opaque-session-token-not-the-password-that-is-required-for-all-admin-cms-operations-ensure-existing-admin-protected-methods-reject-requests-without-a-valid-session-token",
+      "featureTitle": "Add/upgrade backend admin authentication so the admin login flow verifies the password server-side and returns an opaque session token (not the password) that is required for all admin/CMS operations; ensure existing admin-protected methods reject requests without a valid session token.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/admin/AdminAuth.ts",
+        "frontend/src/admin/AdminGuard.tsx",
+        "frontend/src/admin/components/AdminTopBar.tsx",
+        "frontend/src/admin/pages/AdminLoginPage.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-cms-password-reset-ui-that-allows-the-admin-to-change-the-admin-password-by-entering-the-current-old-password-and-a-new-password-the-backend-must-verify-the-old-password-before-accepting-the-change",
+      "featureTitle": "Add a CMS password reset UI that allows the admin to change the admin password by entering the current (old) password and a new password; the backend must verify the old password before accepting the change.",
+      "files": [
+        "frontend/src/admin/pages/AdminSiteSettingsPage.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

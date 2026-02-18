@@ -1,0 +1,91 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Toolvo admin session-token authentication + CMS password reset UI (frontend-only)",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "summary": "Update admin login/logout flow to use a backend-verified password and opaque session token for all admin/CMS operations (no plaintext password storage).",
+      "acceptanceCriteria": [
+        "Admin login requires calling a backend login method that verifies the provided password against the stored salted hash.",
+        "On successful login, the backend returns a session token that the frontend stores and uses for subsequent admin calls (the frontend must not store the raw password as the token).",
+        "Admin-protected backend operations fail with an authorization error when no valid session token is provided.",
+        "Logging out invalidates the session token (or otherwise prevents its further use) and the frontend clears local token state."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "modify",
+          "description": "Update the typed backend interface to include admin authentication capabilities needed by the frontend (e.g., login returning an opaque session token, logout, and any admin-token initialization call if exposed). Keep types aligned with the Motoko changes; do not model/return password or password-hash fields to the client."
+        },
+        {
+          "path": "frontend/src/admin/AdminAuth.ts",
+          "operation": "modify",
+          "description": "Stop treating the admin password as a token. Store only the opaque admin session token (e.g., in sessionStorage) and remove any behavior that writes secrets into the URL/hash. Ensure token clear removes all local state. This supports the authorization component’s token-based admin gating; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useActor.ts",
+          "operation": "modify",
+          "description": "Change actor initialization to use the stored opaque admin session token (from AdminAuth) when initializing admin capabilities, and avoid reading admin secrets from the URL/hash. Ensure admin token presence/absence triggers appropriate query invalidation so admin-protected data refetches after login/logout. This supports the authorization component’s access control initialization; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/admin/pages/AdminLoginPage.tsx",
+          "operation": "modify",
+          "description": "Replace the current login behavior that stores the password as the token with a backend login call that verifies the password server-side and returns an opaque session token. Store only the returned token via AdminAuth, clear the password from component state after submission, and show clear English errors for authentication failures."
+        },
+        {
+          "path": "frontend/src/admin/AdminGuard.tsx",
+          "operation": "modify",
+          "description": "Add a fast client-side check for presence of an admin session token (from AdminAuth) before attempting admin checks; redirect to /admin/login when missing. Keep the backend-based admin verification, and handle authorization failures gracefully. This aligns with the authorization component’s recommended AccessDenied handling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/admin/components/AdminTopBar.tsx",
+          "operation": "modify",
+          "description": "Update logout to call the backend logout capability (to invalidate the opaque session token), then clear the local token state (AdminAuth) and clear cached queries. Ensure navigation returns to /admin/login even if backend logout fails."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add React Query mutations for admin login and logout that call the new backend capabilities, store/clear the opaque session token via AdminAuth, and clear/invalidate relevant caches on auth state changes. Ensure no mutation stores or returns the plaintext password beyond immediate submission."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Remove or adjust any logic that persists admin secrets from the URL/hash into session state. Ensure routing remains unchanged while avoiding token leakage via URL/history."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Add a CMS password reset UI that verifies the current password and sets a new password, then forces re-authentication after success.",
+      "acceptanceCriteria": [
+        "The admin UI provides inputs for: current password, new password, and confirm new password, with clear English validation messages.",
+        "Submitting the form calls a backend method that (1) verifies the old password and (2) updates stored credentials using a newly generated random salt and hashed new password.",
+        "If the old password is incorrect, the backend rejects the request and the UI shows a clear error message.",
+        "After a successful password change, existing sessions are invalidated (or the user is prompted to log in again), preventing continued use of previously issued session tokens."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "modify",
+          "description": "Extend the typed backend interface to include the admin password-change capability used by the CMS reset UI (verifies old password and sets new password). Ensure the interface does not expose passwords or password hashes."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add a React Query mutation for changing the admin password that calls the backend capability and provides success/error handling suitable for form UI (e.g., surface incorrect-old-password clearly). Ensure the mutation never persists plaintext passwords."
+        },
+        {
+          "path": "frontend/src/admin/pages/AdminSiteSettingsPage.tsx",
+          "operation": "modify",
+          "description": "Add a 'Change Admin Password' section within the existing settings page (no new top-level admin route). Include inputs for current password, new password, confirm new password with clear English validation. On success, clear the admin session token (AdminAuth), clear cached queries, and navigate to /admin/login to enforce re-authentication."
+        },
+        {
+          "path": "frontend/src/admin/components/AdminSidebar.tsx",
+          "operation": "modify",
+          "description": "If needed for discoverability, adjust the existing 'Site Settings' entry label or helper text to indicate password reset is available there, without adding a new top-level route."
+        }
+      ]
+    }
+  ]
+}
